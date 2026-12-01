@@ -4,9 +4,17 @@
 # 형제 private 저장소의 tracked drafts를 읽기 전용으로 마운트해 렌더링한다.
 set -eu
 cd "$(dirname "$0")/.."
-private_drafts_dir="${BLOG_PRIVATE_DRAFTS_DIR:-../arti1117.exit/blog/drafts}"
-if [ ! -d "$private_drafts_dir" ]; then
-  echo "private drafts directory not found: $private_drafts_dir" >&2
+if [ -z "${BLOG_PRIVATE_DRAFTS_DIR:-}" ]; then
+  for candidate in ../*/blog/drafts; do
+    if [ -d "$candidate" ]; then
+      BLOG_PRIVATE_DRAFTS_DIR="$candidate"
+      break
+    fi
+  done
+fi
+private_drafts_dir="${BLOG_PRIVATE_DRAFTS_DIR:-}"
+if [ -z "$private_drafts_dir" ] || [ ! -d "$private_drafts_dir" ]; then
+  echo "private drafts directory not found (set BLOG_PRIVATE_DRAFTS_DIR)" >&2
   exit 1
 fi
 private_drafts_dir="$(cd "$private_drafts_dir" && pwd -P)"
