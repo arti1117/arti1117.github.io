@@ -35,9 +35,9 @@ Jekyll과 검색엔진이 참조하는 경로는 유지한다. `docs/`와 루트
 ## 글 작성과 공개
 
 1. 편집 원본은 형제 비공개 저장소 `../arti1117.exit/blog/drafts/YYYY-MM-DD-slug.md`에 둔다. 앞머리 형식과 내용 기준은 작성 가이드를 따른다.
-2. [preview-docker.sh](https://github.com/arti1117/arti1117.github.io/blob/master/tools/preview-docker.sh)로 비공개 원고를 읽기 전용 마운트해 검토한다. 이 저장소의 `_drafts/`에 편집 사본을 만들지 않는다.
+2. [preview-docker.sh](https://github.com/arti1117/arti1117.github.io/blob/master/tools/preview-docker.sh)로 비공개 원고를 읽기 전용으로 마운트해 검토한다. 이 저장소의 `_drafts/`에 편집 사본을 만들지 않는다.
 3. JY가 공개할 문구와 범위를 최종 확인한다. 원고의 미완성·실험·AI 도움 범위를 실제 근거에 맞춰 표시한다.
-4. 승인 시 비공개 원본의 `draft_status`를 `reviewed`로 기록하고 원본을 보존한다. 승인된 스냅샷만 `_posts/`에 복사하며 공개본에서는 내부 상태 필드를 제거한다. 두 저장소를 자동 동기화하지 않는다.
+4. 승인 시 비공개 원본의 `draft_status`를 `reviewed`로 기록하고 원본을 보존한다. 승인된 스냅샷만 `_posts/`에 복사하며 공개본에서는 내부 상태 필드를 제거한다. 두 저장소를 자동으로 동기화하지 않는다.
 5. 아래 빌드 검증을 통과한 뒤 승인된 변경을 반영한다. 로컬 검사와 원격 배포 성공은 각각 확인한다.
 
 <a id="verification"></a>
@@ -60,6 +60,6 @@ bash tools/test.sh          # production build + 내부 링크 검사
 
 ## 배포·운영
 
-- [pages-deploy.yml](https://github.com/arti1117/arti1117.github.io/blob/master/.github/workflows/pages-deploy.yml): `main`·`master` push와 수동 실행. `paths-ignore`에 해당하는 변경만 있으면 자동 실행되지 않는다. 기본 브랜치는 `master`이고 Pages 소스는 GitHub Actions다.
+- [pages-deploy.yml](https://github.com/arti1117/arti1117.github.io/blob/master/.github/workflows/pages-deploy.yml): `main`·`master` push와 수동 실행. `paths-ignore`에 해당하는 변경만 있으면 자동으로 실행되지 않는다. 기본 브랜치는 `master`이고 Pages 소스는 GitHub Actions다.
 - [link-check.yml](https://github.com/arti1117/arti1117.github.io/blob/master/.github/workflows/link-check.yml): 발행 글·탭·루트 README의 외부 링크를 매주 토요일 06:00 KST에 검사한다. 이 목차의 파일·폴더 링크는 GitHub 주소로 연결해 사이트에 배포되지 않는 문서도 올바르게 검사한다.
 - IndexNow 키는 사이트 루트에서 제공하는 공개 소유 확인 값이다. ping 작업은 `continue-on-error`로 설정돼 있다.
