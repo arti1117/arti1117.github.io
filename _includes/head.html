@@ -1,7 +1,7 @@
 {%- comment -%}
   Override of chirpy 7.6.0 head.html (re-sync before bumping the theme; see Gemfile).
   Changes vs upstream:
-  - <title>: append site.tagline on home layout; fall back to page.title on custom tabs
+  - <title>: prefer page.seo_title when set; append site.tagline on home layout; fall back to page.title on custom tabs
   - robots: emit <meta name="robots"> when page.robots is set
   - PWA: append &register=true only when site.pwa.cache.enabled is true
 {%- endcomment -%}
@@ -65,7 +65,9 @@
   {% endif %}
 
   <title>
-    {%- if page.layout == 'home' -%}
+    {%- if page.seo_title and page.seo_title != empty -%}
+      {{- page.seo_title | replace: '&', '&amp;' -}}
+    {%- elsif page.layout == 'home' -%}
       {{- site.title -}}
       {%- if site.tagline and site.tagline != empty -%}
         {{- site.tagline | prepend: ' | ' -}}
