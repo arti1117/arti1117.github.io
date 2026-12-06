@@ -19,7 +19,7 @@ title: "JAEYEONG's BLOG" # the main title
 tagline: "Software Engineer" # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  소프트웨어 엔지니어 최재영의 기술 블로그입니다. 프로젝트를 수행하며 직접 검증한 설계 판단과 트레이드오프, 시행착오를 기록합니다. 외부 장애와 불확실하고 위험한 경계 속에서도 데이터 정합성과 운영 안정성을 지켜 사람이 통제할 수 있는 시스템을 만드는 과정을 투명하게 남깁니다.
+  소프트웨어 엔지니어 최재영의 블로그입니다. 시스템이 어떻게 동작하고 어디에서 어긋나는지, 대안 비교와 선택의 대가를 기록합니다.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
